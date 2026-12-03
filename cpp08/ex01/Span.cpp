@@ -6,12 +6,13 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:57 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/01 22:21:49 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/03 03:47:12 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
 #include <algorithm>
+#include <limits>
 
 // Public functions
 
@@ -23,22 +24,37 @@ void	Span::addNumber(const int n)
 	current++;
 }
 
-void	Span::shortestSpan(void)
+unsigned int	Span::shortestSpan(void)
 {
-	//verifications
+	if (container.size() < 2)
+		throw TabSizeTooLowException();
 
-	std::sort(container.begin(), container.end());
-	// tu dois chercher mainteant
+	std::vector<int>	cpy = container;
+	std::sort(cpy.begin(), cpy.end());
+	long	current = static_cast<long>(cpy.at(1)) - cpy.at(0);
+	long	minimum = current;
+	for (size_t i = 2 ; i < cpy.size() ; i++)
+	{
+		current = static_cast<long>(cpy.at(i)) - cpy.at(i - 1);
+		if (current < minimum)
+		{
+			minimum = current;
+			if (minimum == 0)
+				break;
+		}
+	}
+	return minimum;
 }
 
-void	Span::longestSpan(void)
+unsigned int	Span::longestSpan(void)
 {
-	//verifications
+	if (container.size() < 2)
+		throw TabSizeTooLowException();
 
 	std::vector<int>::iterator	maxIt = std::max_element(container.begin(), container.end());
 	std::vector<int>::iterator	minIt = std::min_element(container.begin(), container.end());
 
-	std::cout << static_cast<unsigned int>(*maxIt - *minIt);
+	return static_cast<unsigned int>(*maxIt - *minIt);
 }
 
 // Constructors and Destructors
@@ -77,4 +93,9 @@ Span::~Span()
 const char	*Span::MaxNumOfElementException::what(void) const throw()
 {
 	return "max number of elements in array";
+}
+
+const char *Span::TabSizeTooLowException::what(void) const throw()
+{
+	return "tab size is too low (must be at least 2)";
 }

@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:54 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/01 22:15:52 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/03 03:44:02 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ class Span
 		std::vector<int>	container;
 
 	public:
-		void	addNumber(const int n);
-		void	shortestSpan(void);
-		void	longestSpan(void);
+		void			addNumber(const int n);
+		unsigned int	shortestSpan(void);
+		unsigned int	longestSpan(void);
 
 		Span();
 		Span(size_t	N);
@@ -38,6 +38,11 @@ class Span
 		~Span();
 
 	class MaxNumOfElementException : public std::exception
+	{
+		public:
+			virtual const char *what(void) const throw();
+	};
+	class TabSizeTooLowException : public std::exception
 	{
 		public:
 			virtual const char *what(void) const throw();

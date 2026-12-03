@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:51 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/01 21:33:47 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/03 03:53:38 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,5 @@ int	main(void)
 	a.addNumber(6);
 	a.addNumber(15);
 
-	a.longestSpan();
-	std::cout << std::endl;
+	std::cout << a.shortestSpan() << std::endl;
 }
