@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:57 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/06 03:42:37 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:47:47 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ unsigned int	Span::longestSpan(void)
 
 int	&Span::operator[](int idx)
 {
-	if (idx < 0 || idx > static_cast<int>(range))
+	if (idx < 0 || idx >= static_cast<int>(range))
 		throw std::out_of_range("index out of range");
 	return container[idx];
 }
