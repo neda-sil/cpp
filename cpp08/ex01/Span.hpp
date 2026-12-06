@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:54 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/03 03:44:02 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/06 03:36:08 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@
 # include <vector>
 # include <exception>
 
-# define ABS(x) ((x) < 0 ? -(x) : (x))
-
 class Span
 {
 	private:
@@ -28,8 +26,11 @@ class Span
 
 	public:
 		void			addNumber(const int n);
+		void			addMultipleNumbers(const int n[]);
 		unsigned int	shortestSpan(void);
 		unsigned int	longestSpan(void);
+
+		int				&operator[](int idx);
 
 		Span();
 		Span(size_t	N);

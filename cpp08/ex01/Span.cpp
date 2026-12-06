@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:57 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/03 03:47:12 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/06 03:42:37 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,14 @@ void	Span::addNumber(const int n)
 		throw MaxNumOfElementException();
 	container.insert(container.end(), n);
 	current++;
+}
+
+void	Span::addMultipleNumbers(const int n[])
+{
+	if (!n[0])
+		throw std::out_of_range("nothing to work with");
+	for(size_t i = 0;i < range;i++)
+		this->addNumber(n[i]);
 }
 
 unsigned int	Span::shortestSpan(void)
@@ -57,6 +65,15 @@ unsigned int	Span::longestSpan(void)
 	return static_cast<unsigned int>(*maxIt - *minIt);
 }
 
+// Operators
+
+int	&Span::operator[](int idx)
+{
+	if (idx < 0 || idx > static_cast<int>(range))
+		throw std::out_of_range("index out of range");
+	return container[idx];
+}
+
 // Constructors and Destructors
 
 Span::Span() : range(0), current(0)
@@ -78,7 +95,8 @@ Span &Span::operator=(const Span &other)
 {
 	if (this != &other)
 	{
-		*this = other;
+		this->container = other.container;
+		this->current = other.current; 
 	}
 	return *this;
 }
