@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 01:51:28 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/10 17:53:39 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/14 08:53:19 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,17 @@
 
 // Constructors and Destructors
 
-BitcoinExchange::BitcoinExchange()
+BitcoinExchange::BitcoinExchange() : _file_read(NULL)
 {
 
 }
+BitcoinExchange::BitcoinExchange(std::ifstream file_read) : _file_read(file_read)
+{
+	std::string	first_line;
+
+	std::getline(file_read);
+}
+
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &other)
 {
@@ -28,7 +35,7 @@ BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other)
 {
 	if (this != &other)
 	{
-		
+		_file_read = other._file_read;
 	}
 	return *this;
 }
