@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 01:51:05 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/14 08:51:58 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:56:43 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,5 @@ int	main(int ac, char **av)
 		return 1;
 	}
 
-	std::ifstream	file_read(av[1]);
-	// if (!file_read)
-	// {
-	// 	std::cout << "Error: could not read file" << std::endl;
-	// 	return 1;
-	// }
-
+	BitcoinExchange	test(av[1]);
 }

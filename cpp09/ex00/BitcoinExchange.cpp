@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 01:51:28 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/14 08:53:19 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:57:32 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,24 @@
 
 BitcoinExchange::BitcoinExchange() : _file_read(NULL)
 {
-
+	throw BitcoinExchange::FileErrorException("no file given to class");
 }
-BitcoinExchange::BitcoinExchange(std::ifstream file_read) : _file_read(file_read)
+
+BitcoinExchange::BitcoinExchange(const char *filename)
 {
+	_file_read.open(filename);
+	if (!_file_read)
+		throw BitcoinExchange::FileErrorException("could not read file");
+
 	std::string	first_line;
+	if (!std::getline(_file_read, first_line))
+		throw BitcoinExchange::FileErrorException("file is empty");
 
-	std::getline(file_read);
+	if (first_line.find("date") == std::string::npos)
+		throw BitcoinExchange::FileErrorException("wrong file disposition");
+	if (first_line.find("value") == std::string::npos)
+		throw BitcoinExchange::FileErrorException("wrong file disposition");
 }
-
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &other)
 {
@@ -35,7 +44,6 @@ BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other)
 {
 	if (this != &other)
 	{
-		_file_read = other._file_read;
 	}
 	return *this;
 }
