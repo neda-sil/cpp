@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:49:08 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/06 18:38:57 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:43:12 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,16 @@
 
 int	main(void)
 {
-	MutantStack<int>	i;
+		MutantStack<int>	i;
 
-	i.push(2);
-	i.push(3);
-	i.push(4);
-	std::cout << *i.begin() << std::endl;
-	std::cout << *(i.end() - 1) << std::endl;
+		i.push(2);
+		i.push(3);
+		i.push(4);
+		std::cout << *i.begin() << std::endl;
+		std::cout << *(i.end() - 1) << std::endl;
+		
+		const MutantStack<int>	j(i);
+
+		std::cout << *j.begin() << std::endl;
+		std::cout << *(j.end() - 1) << std::endl;
 }
