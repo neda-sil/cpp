@@ -6,7 +6,19 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:25 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/18 11:24:19 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:42:39 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "RPN.hpp"
+
+int	main(int ac, char **av)
+{
+	if (ac != 2)
+	{
+		std::cout << "Error: one parameter is asked" << std::endl;
+		return 1;
+	}
+	std::string	input = av[1];
+	RPN	test(input);
+}

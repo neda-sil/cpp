@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:09 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/18 13:13:41 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:53:32 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,18 +16,21 @@
 # include <iostream>
 # include <stack>
 # include <exception>
+# include <algorithm>
 
 class RPN
 {
 	private:
 		std::stack<char> op;
 
+		bool	verif_op(std::string &input);
+
 	public:
 		int	calculate(void);
 		// int	calculate(std::string &calculus);
 
 		RPN(void);
-		RPN(std::string &given_op);
+		RPN(std::string &input);
 		RPN(const RPN &other);
 		RPN &operator=(const RPN &other);
 		~RPN();
