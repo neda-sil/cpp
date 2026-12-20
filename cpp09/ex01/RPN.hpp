@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:09 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 18:53:32 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/20 19:22:37 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@
 class RPN
 {
 	private:
+		# define ADD '+';
+		# define SUB '-';
+		# define MUL '*';
+		# define DIV '/';
+
 		std::stack<char> op;
 
 		bool	verif_op(std::string &input);

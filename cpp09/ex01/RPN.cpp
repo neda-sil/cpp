@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 19:01:38 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/20 19:29:54 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,20 @@ bool	RPN::verif_op(std::string &input)
 {
 	if (input.find_first_not_of("0123456789+-*/ \t") != std::string::npos)
 		return false;
+	for (std::string::iterator it = input.end() - 1;it != input.begin() - 1;--it)
+		if (!isspace(*it))
+		{
+			if (isdigit(*it))
+				return false;
+			else
+				break;
+		}
 	int	check_caracters = 0;
-	for (size_t i = 0;i < input.size();i++)
+	for (std::string::iterator it = input.begin();it != input.end();it++)
 	{
-		if (isdigit(input[i]))
+		if (isdigit(*it))
 			check_caracters++;
-		else if (!isspace(input[i]))
+		else if (!isspace(*it))
 			check_caracters--;
 	}
 	if (check_caracters != 1)
@@ -76,5 +84,5 @@ RPN::~RPN()
 
 const char *RPN::WrongCaracterException::what(void) const throw()
 {
-	return "wrong caracter given (only digits or one of '+ - * /')";
+	return "wrong input has been given (format is '[0123456789] [0123456789] [+-*/])'";
 }
