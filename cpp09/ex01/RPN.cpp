@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 19:29:54 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/20 21:12:21 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,9 @@ RPN::RPN(std::string &input)
 {
 	if (!verif_op(input))
 		throw WrongCaracterException();
-	// for (size_t i = 0;input[i];i++)
-	// 	op.push(input[i]);
+	for (std::string::iterator it = input.begin();it != input.end();it++)
+		if (!isspace(*it))
+			op.push(*it);
 }
 
 RPN::RPN(const RPN &other)
