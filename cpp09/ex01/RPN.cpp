@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 12:44:58 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:31:49 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,10 @@ bool	RPN::verif_op(std::string &input)
 
 // Other functions
 
-void	RPN::def_stacks(std::stack<char> &nums, std::stack<char> &ops)
+void	RPN::def_stacks(std::stack<int> &nums, std::stack<int> &ops)
 {
-	std::stack<char>	cpy = op;
-	char				current = 0;
+	std::stack<int>	cpy = op;
+	int				current = 0;
 
 	while (!cpy.empty())
 	{
@@ -67,13 +67,38 @@ void	RPN::def_stacks(std::stack<char> &nums, std::stack<char> &ops)
 
 int	RPN::calculate(void)
 {
-	std::stack<char>	nums;
-	std::stack<char>	ops;
-	// long				sum = 0;
+	std::stack<int>	nums;
+	std::stack<int>	ops;
+	long			sum;
 
 	def_stacks(nums, ops);
-	
-	return 0;
+	sum = nums.top() - '0';
+	nums.pop();
+	while (!nums.empty())
+	{
+		switch (ops.top())
+		{
+			case '+':
+				std::cout << sum << " + " << nums.top() - '0' << std::endl;
+				sum += nums.top() - '0';
+				break;
+			case '-':
+				std::cout << sum << " - " << nums.top() - '0' << std::endl;
+				sum -= nums.top() - '0';
+				break;
+			case '*':
+				sum *= nums.top() - '0';
+				break;
+			case '/':
+				sum /= nums.top() - '0';
+				break;
+			default:
+				break;
+		}
+		nums.pop();
+		ops.pop();
+	}
+	return sum;
 }
 
 // Constructors and Destructors
@@ -101,7 +126,7 @@ RPN &RPN::operator=(const RPN &other)
 {
 	if (this != &other)
 	{
-		op.std::stack<char>::operator=(other.op);
+		op.std::stack<int>::operator=(other.op);
 	}
 	return *this;
 }
