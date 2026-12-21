@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:09 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 20:56:28 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:29:12 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ class RPN
 		std::stack<char> op;
 
 		bool	verif_op(std::string &input);
+		void	def_stacks(std::stack<char> &nums, std::stack<char> &ops);
 
 	public:
 		int	calculate(void);

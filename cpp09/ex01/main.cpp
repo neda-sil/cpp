@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:25 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 20:48:01 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:31:15 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,5 @@ int	main(int ac, char **av)
 	}
 	std::string	input = av[1];
 	RPN	test(input);
+	test.calculate();
 }

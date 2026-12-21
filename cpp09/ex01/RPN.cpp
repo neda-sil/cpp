@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/20 21:12:21 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:44:58 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,40 @@ bool	RPN::verif_op(std::string &input)
 	return true;
 }
 
+// Other functions
+
+void	RPN::def_stacks(std::stack<char> &nums, std::stack<char> &ops)
+{
+	std::stack<char>	cpy = op;
+	char				current = 0;
+
+	while (!cpy.empty())
+	{
+		if (isdigit(cpy.top()))
+		{
+			current = cpy.top();
+			cpy.pop();
+			nums.push(current);
+		}
+		else
+		{
+			current = cpy.top();
+			cpy.pop();
+			ops.push(current);
+		}
+	}
+}
+
 // Main function
 
 int	RPN::calculate(void)
 {
+	std::stack<char>	nums;
+	std::stack<char>	ops;
+	// long				sum = 0;
+
+	def_stacks(nums, ops);
+	
 	return 0;
 }
 
