@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 13:31:49 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:59:58 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ bool	RPN::verif_op(std::string &input)
 void	RPN::def_stacks(std::stack<int> &nums, std::stack<int> &ops)
 {
 	std::stack<int>	cpy = op;
+	std::stack<int>	tmp_ops;
+	bool			num_seen = false;
 	int				current = 0;
 
 	while (!cpy.empty())
@@ -53,13 +55,29 @@ void	RPN::def_stacks(std::stack<int> &nums, std::stack<int> &ops)
 			current = cpy.top();
 			cpy.pop();
 			nums.push(current);
+			num_seen = true;
 		}
 		else
 		{
-			current = cpy.top();
-			cpy.pop();
-			ops.push(current);
+			if (!num_seen)
+			{
+				current = cpy.top();
+				cpy.pop();
+				ops.push(current);
+			}
+			else
+			{
+				current = cpy.top();
+				cpy.pop();
+				tmp_ops.push(current);
+			}
 		}
+	}
+	while (!tmp_ops.empty())
+	{
+		current = tmp_ops.top();
+		tmp_ops.pop();
+		ops.push(current);
 	}
 }
 
@@ -87,9 +105,11 @@ int	RPN::calculate(void)
 				sum -= nums.top() - '0';
 				break;
 			case '*':
+				std::cout << sum << " * " << nums.top() - '0' << std::endl;
 				sum *= nums.top() - '0';
 				break;
 			case '/':
+				std::cout << sum << " / " << nums.top() - '0' << std::endl;
 				sum /= nums.top() - '0';
 				break;
 			default:
