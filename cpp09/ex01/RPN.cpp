@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 18:44:52 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:46:19 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ int	RPN::calculate(void)
 	{
 		int				num1;
 		int				num2;
-		std::cout << "current : " << static_cast<char>(op.top()) << std::endl;
 		switch (op.top())
 		{
 			case '+':
@@ -57,7 +56,6 @@ int	RPN::calculate(void)
 				num2 = sum.top();
 				sum.pop();
 				sum.push(num2 + num1);
-				std::cout << num1 << " + " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '-':
 				num1 = sum.top();
@@ -65,7 +63,6 @@ int	RPN::calculate(void)
 				num2 = sum.top();
 				sum.pop();
 				sum.push(num2 - num1);
-				std::cout << num1 << " - " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '*':
 				num1 = sum.top();
@@ -73,7 +70,6 @@ int	RPN::calculate(void)
 				num2 = sum.top();
 				sum.pop();
 				sum.push(num2 * num1);
-				std::cout << num1 << " * " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '/':
 				num1 = sum.top();
@@ -83,7 +79,6 @@ int	RPN::calculate(void)
 				num2 = sum.top();
 				sum.pop();
 				sum.push(num2 / num1);
-				std::cout << num1 << " / " << num2 << " = " << sum.top() << std::endl;
 				break;
 			default:
 				sum.push(op.top() - '0');
