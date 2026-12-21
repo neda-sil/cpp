@@ -6,13 +6,13 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 14:59:58 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:15:33 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RPN.hpp"
 
-// Verification functions
+// Verification function
 
 bool	RPN::verif_op(std::string &input)
 {
@@ -39,86 +39,52 @@ bool	RPN::verif_op(std::string &input)
 	return true;
 }
 
-// Other functions
-
-void	RPN::def_stacks(std::stack<int> &nums, std::stack<int> &ops)
-{
-	std::stack<int>	cpy = op;
-	std::stack<int>	tmp_ops;
-	bool			num_seen = false;
-	int				current = 0;
-
-	while (!cpy.empty())
-	{
-		if (isdigit(cpy.top()))
-		{
-			current = cpy.top();
-			cpy.pop();
-			nums.push(current);
-			num_seen = true;
-		}
-		else
-		{
-			if (!num_seen)
-			{
-				current = cpy.top();
-				cpy.pop();
-				ops.push(current);
-			}
-			else
-			{
-				current = cpy.top();
-				cpy.pop();
-				tmp_ops.push(current);
-			}
-		}
-	}
-	while (!tmp_ops.empty())
-	{
-		current = tmp_ops.top();
-		tmp_ops.pop();
-		ops.push(current);
-	}
-}
-
 // Main function
 
 int	RPN::calculate(void)
 {
-	std::stack<int>	nums;
-	std::stack<int>	ops;
-	long			sum;
-
-	def_stacks(nums, ops);
-	sum = nums.top() - '0';
-	nums.pop();
-	while (!nums.empty())
+	std::stack<int>	sum;
+	while (!op.empty())
 	{
-		switch (ops.top())
+		int				num1;
+		int				num2;
+		switch (op.top())
 		{
 			case '+':
-				std::cout << sum << " + " << nums.top() - '0' << std::endl;
-				sum += nums.top() - '0';
+				num1 = sum.top();
+				sum.pop();
+				num2 = sum.top();
+				sum.pop();
+				sum.push(num1 + num2);
 				break;
 			case '-':
-				std::cout << sum << " - " << nums.top() - '0' << std::endl;
-				sum -= nums.top() - '0';
+				num1 = sum.top();
+				sum.pop();
+				num2 = sum.top();
+				sum.pop();
+				sum.push(num1 - num2);
 				break;
 			case '*':
-				std::cout << sum << " * " << nums.top() - '0' << std::endl;
-				sum *= nums.top() - '0';
+				num1 = sum.top();
+				sum.pop();
+				num2 = sum.top();
+				sum.pop();
+				sum.push(num1 * num2);
 				break;
 			case '/':
-				std::cout << sum << " / " << nums.top() - '0' << std::endl;
-				sum /= nums.top() - '0';
+				num1 = sum.top();
+				sum.pop();
+				num2 = sum.top();
+				sum.pop();
+				sum.push(num1 / num2);
 				break;
 			default:
+				sum.push(op.top() - '0');
 				break;
 		}
-		nums.pop();
-		ops.pop();
+		op.pop();
 	}
-	return sum;
+	return sum.top();
 }
 
 // Constructors and Destructors
@@ -132,7 +98,7 @@ RPN::RPN(std::string &input)
 {
 	if (!verif_op(input))
 		throw WrongCaracterException();
-	for (std::string::iterator it = input.begin();it != input.end();it++)
+	for (std::string::iterator it = input.end() - 1;it != input.begin() - 1;it--)
 		if (!isspace(*it))
 			op.push(*it);
 }
