@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:09 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 15:15:44 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:43:50 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,10 @@ class RPN
 		~RPN();
 
 		class WrongCaracterException : std::exception
+		{
+			virtual const char *what(void) const throw();
+		};
+		class DivideByZeroException : std::exception
 		{
 			virtual const char *what(void) const throw();
 		};
