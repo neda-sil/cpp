@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:25 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 18:35:43 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/23 22:19:15 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@ int	main(int ac, char **av)
 		return 1;
 	}
 	std::string	input = av[1];
-	RPN	test(input);
-	std::cout << "result is \n" << test.calculate() << std::endl;
+	try
+	{
+		RPN	test(input);
+		std::cout << "result is \n" << test.calculate() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
 }
