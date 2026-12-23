@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:09 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 18:43:50 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/23 12:57:29 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,11 @@ class RPN
 		RPN &operator=(const RPN &other);
 		~RPN();
 
-		class WrongCaracterException : std::exception
+		class WrongCaracterException :public std::exception
 		{
 			virtual const char *what(void) const throw();
 		};
-		class DivideByZeroException : std::exception
+		class DivideByZeroException : public std::exception
 		{
 			virtual const char *what(void) const throw();
 		};

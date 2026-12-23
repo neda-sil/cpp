@@ -6,7 +6,7 @@
 /*   By: neda-sil <neda-sil@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:19:17 by neda-sil          #+#    #+#             */
-/*   Updated: 2026/12/21 18:44:52 by neda-sil         ###   ########.fr       */
+/*   Updated: 2026/12/23 13:25:26 by neda-sil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,45 +48,52 @@ int	RPN::calculate(void)
 	{
 		int				num1;
 		int				num2;
-		std::cout << "current : " << static_cast<char>(op.top()) << std::endl;
 		switch (op.top())
 		{
 			case '+':
-				num1 = sum.top();
-				sum.pop();
+				if (sum.size() < 2)
+					throw WrongCaracterException();
 				num2 = sum.top();
 				sum.pop();
-				sum.push(num2 + num1);
+				num1 = sum.top();
+				sum.pop();
+				sum.push(num1 + num2);
 				std::cout << num1 << " + " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '-':
-				num1 = sum.top();
-				sum.pop();
+				if (sum.size() < 2)
+					throw WrongCaracterException();
 				num2 = sum.top();
 				sum.pop();
-				sum.push(num2 - num1);
+				num1 = sum.top();
+				sum.pop();
+				sum.push(num1 - num2);
 				std::cout << num1 << " - " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '*':
-				num1 = sum.top();
-				sum.pop();
+				if (sum.size() < 2)
+					throw WrongCaracterException();
 				num2 = sum.top();
 				sum.pop();
-				sum.push(num2 * num1);
+				num1 = sum.top();
+				sum.pop();
+				sum.push(num1 * num2);
 				std::cout << num1 << " * " << num2 << " = " << sum.top() << std::endl;
 				break;
 			case '/':
-				num1 = sum.top();
-				sum.pop();
-				if (num1 == 0)
-					throw DivideByZeroException();
+				if (sum.size() < 2)
+					throw WrongCaracterException();
 				num2 = sum.top();
 				sum.pop();
-				sum.push(num2 / num1);
+				if (num2 == 0)
+					throw DivideByZeroException();
+				num1 = sum.top();
+				sum.pop();
+				sum.push(num1 / num2);
 				std::cout << num1 << " / " << num2 << " = " << sum.top() << std::endl;
 				break;
 			default:
-				sum.push(op.top() - '0');
+				sum.push(op.top());
 				break;
 		}
 		op.pop();
@@ -107,7 +114,12 @@ RPN::RPN(std::string &input)
 		throw WrongCaracterException();
 	for (std::string::iterator it = input.end() - 1;it != input.begin() - 1;it--)
 		if (!isspace(*it))
-			op.push(*it);
+		{
+			if (isdigit(*it))
+				op.push(*it - '0');
+			else
+				op.push(*it);
+		}
 }
 
 RPN::RPN(const RPN &other)
